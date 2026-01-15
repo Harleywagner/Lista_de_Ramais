@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMED | Sistema de Ramais Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="logo-area">
+            <div class="logo-wrapper">
+                <img id="logo" src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150x50?text=CAMED'">
+                <input type="file" id="logoInput" accept="image/*">
+            </div>
+        </div>
+        
+        <div class="stats-panel">
+            <div class="stat-card">
+                <span class="stat-title">RAMAIS NO SISTEMA</span>
+                <span id="totalCount" class="stat-number">0</span>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="btn-clear" onclick="clearList()">
+                <i class="fas fa-eraser"></i> Limpar Banco
+            </button>
+            
+            <div class="gif-container">
+                <img id="animatedGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJwamNid25kd2R4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpxxpfLnyT2U/giphy.gif" alt="Divertimento">
+                <p id="gifCaption">Trabalhando duro...</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="main-header">
+            <div class="title-block">
+                <h1>Lista de Ramais <span class="highlight">CAMED</span></h1>
+                <p>"Gestão de Comunicação Corporativa" RECEPÇÃO</p>
+            </div>
+            
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search" placeholder="Quem você está procurando?">
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-tool theme-toggle" onclick="toggleTheme()" title="Alternar Tema">
+                        <i id="themeIcon" class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn-tool view-toggle" onclick="toggleView()" title="Alternar Visualização">
+                        <i id="viewIcon" class="fas fa-th-large"></i>
+                    </button>
+                    <button class="btn-tool export" onclick="exportCSV()" title="Salvar Backup">
+                        <i class="fas fa-download"></i> Exportar
+                    </button>
+                    <label class="btn-tool import" for="csvInput">
+                        <i class="fas fa-upload"></i> Importar
+                    </label>
+                    <input type="file" id="csvInput" accept=".csv" style="display:none">
+                    <button class="btn-tool add" onclick="openModal()">
+                        <i class="fas fa-plus"></i> Novo
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section id="contentArea" class="table-container">
+            <table id="ramaisTable">
+                <thead>
+                    <tr>
+                        <th>COLABORADOR</th>
+                        <th>SETOR</th>
+                        <th>RAMAL</th>
+                        <th>TELEFONE</th>
+                        <th style="text-align:right">GERENCIAR</th>
+                    </tr>
+                </thead>
+                <tbody id="ramais"></tbody>
+            </table>
+            <div id="ramaisCards" class="cards-container" style="display: none;"></div>
+        </section>
+    </main>
+</div>
+
+<div id="modal" class="modal-overlay">
+    <div class="modal-window">
+        <div class="modal-header">
+            <h2 id="modalTitle">Registro de Ramal</h2>
+            <button onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editIndex" value="-1">
+            <div class="input-field">
+                <label>Nome Completo</label>
+                <input type="text" id="inputNome">
+            </div>
+            <div class="input-field">
+                <label>Departamento / Setor</label>
+                <input type="text" id="inputSetor">
+            </div>
+            <div class="input-row">
+                <div class="input-field">
+                    <label>Ramal</label>
+                    <input type="text" id="inputRamal">
+                </div>
+                <div class="input-field">
+                    <label>Telefone</label>
+                    <input type="text" id="inputTelefone">
+                </div>
+            </div>
+        </div>
+        <button onclick="saveRamal()" class="btn-save-final">Salvar Alterações</button>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
